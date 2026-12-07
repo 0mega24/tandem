@@ -30,7 +30,7 @@ buildGoLatestModule (finalAttrs: {
   };
 
   # Run `make nix-vendor-hash` after a go.mod change.
-  vendorHash = "sha256-MsJ9w1c4eIMk+H/xdSVcIeFIIh+GoHju26Ldk/zxPP0=";
+  vendorHash = "sha256-fmTizfteX0iaDG8zlRP/+ELneIQrT1hJZxdCo8UqvLc=";
 
   # Generated files are committed, so the build does not run go generate.
   # No subPackages: with it, checkPhase runs only the cmd/tdm tests. tools/* are dev-only mains.
