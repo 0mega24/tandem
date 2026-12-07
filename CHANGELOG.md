@@ -6,6 +6,11 @@ All notable changes to this project are in this file. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-07
+
+### Changed
+- Dependency updates: bubbletea 2.2.0, bubbles 2.2.2, and nixpkgs from 2026-12-01.
+
 ## [0.1.0] - 2026-11-18
 
 ### Changed
@@ -131,5 +136,6 @@ All notable changes to this project are in this file. The format follows
 - `tdm status [-l] [space...]` shows each repo of each space: changes and the commits that origin
   does not have. The space that holds the current directory comes first.
 
-[Unreleased]: https://github.com/0mega24/tandem/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/0mega24/tandem/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/0mega24/tandem/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/0mega24/tandem/releases/tag/v0.1.0

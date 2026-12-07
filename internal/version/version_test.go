@@ -19,8 +19,8 @@ func TestGetFallsBackToVersionFile(t *testing.T) {
 	t.Cleanup(func() { Version = old })
 
 	Version = ""
-	if got := Get().Version; got != "0.1.0" {
-		t.Errorf("Get().Version = %q, want %q (internal/version/VERSION)", got, "0.1.0")
+	if got := Get().Version; got != "0.1.1" {
+		t.Errorf("Get().Version = %q, want %q (internal/version/VERSION)", got, "0.1.1")
 	}
 }
 
