@@ -6,6 +6,10 @@ All notable changes to this project are in this file. The format follows
 
 ## [Unreleased]
 
+### Changed
+- The documentation is now a set of pages in `docs/`, for https://docs.omega24.dev/tandem/. The
+  README is short.
+
 ## [0.1.1] - 2026-12-07
 
 ### Changed

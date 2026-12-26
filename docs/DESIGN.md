@@ -66,8 +66,8 @@ tandem/
 |   |-- gendocs/              # go generate step 2: docs, schema, template
 |   `-- newgen/               # scaffolds a new generator
 |-- schema/config.schema.json # generated
-|-- docs/                     # DESIGN.md, spec/, generators.md (generated), plugins.md, always.md,
-|                             # decisions/
+|-- docs/                     # user pages (site.json, *.md, brand/, demo/), generators.md
+|                             # (generated), DESIGN.md, spec/, decisions/
 |-- examples/plugins/         # external generators in shell and Python
 |-- nix/                      # package.nix, nixos-module.nix, hm-module.nix, devshells.nix
 |-- skills/                   # tandem/, tandem-setup/
