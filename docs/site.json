@@ -1,0 +1,42 @@
+{
+  "title": "tandem",
+  "description": "One feature branch across many repos, as git worktrees in one folder.",
+  "headline": "One feature branch across many repos",
+  "intro": "tandem checks out the same branch in each repo, side by side in one folder, and writes the files that let your build tools use the local copies.",
+  "command": "nix run github:0mega24/tandem -- generate --list",
+  "demo": "A terminal: tdm new makes a space with three repos and a go.work, then tdm ui shows its repos and generated files",
+  "chapters": [
+    {
+      "title": "Start here",
+      "pages": [
+        { "page": "install", "about": "Nix, a package or Go" },
+        { "page": "quick-start", "about": "Make, use, remove" }
+      ]
+    },
+    {
+      "title": "Every day",
+      "pages": [
+        { "page": "spaces", "about": "Add, check and delete" },
+        { "page": "workspace-files", "about": "go.work and the like" },
+        { "page": "tui", "title": "Terminal UI", "about": "All spaces on one screen" }
+      ]
+    },
+    {
+      "title": "Make it fit",
+      "pages": [
+        { "page": "configure", "about": "Folders, branches, secrets" },
+        { "page": "plugins", "title": "Plugins", "about": "Your own generator" },
+        { "page": "agents", "title": "Coding agents", "about": "Skills and JSON output" },
+        { "page": "wtg", "title": "Move from wtg", "about": "Import spaces and config" }
+      ]
+    },
+    {
+      "title": "Look it up",
+      "pages": [
+        { "page": "generators", "about": "Languages, files, options" },
+        { "page": "json", "title": "JSON output", "about": "For scripts" },
+        { "page": "../CHANGELOG.md", "title": "Changes", "about": "Each version" }
+      ]
+    }
+  ]
+}
