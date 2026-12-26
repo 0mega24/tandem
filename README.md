@@ -1,31 +1,26 @@
-<p align="center">
-  <img alt="tandem" src="docs/assets/banner.svg" width="320">
-</p>
+# tandem
 
-<p align="center">
-  <b>One feature branch across many repos.</b><br>
-  For developers whose changes touch more than one repo: an API, a library and its client.
-</p>
+**One feature branch across many repos.** For developers whose changes touch more than one repo: an API, a library and its client.
+The program is called `tdm`.
 
-<p align="center">
-  <a href="https://github.com/0mega24/tandem/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/0mega24/tandem/ci.yml?branch=main&style=flat-square&label=CI"></a>
-  <a href="CHANGELOG.md"><img alt="status: early development" src="https://img.shields.io/badge/status-early%20development-orange?style=flat-square"></a>
-  <a href="go.mod"><img alt="Go 1.27" src="https://img.shields.io/badge/Go-1.27-blue?style=flat-square"></a>
-  <a href="LICENSE"><img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-green?style=flat-square"></a>
-</p>
+![tdm new makes a space with three repos and a go.work, then tdm ui shows the space](docs/demo/tandem.gif)
 
-`tdm` makes a folder, called a space, with a git worktree of each repo you name, all on the same
-branch. In the same step it writes the files that make your build tools use the local copies: a
-`go.work` for Go, a `[patch]` table for Cargo, a workspace file for pnpm, and more. Your main
-clones stay where they are.
+An older recording: today a single JavaScript repo gets no `package.json`.
 
-<p align="center">
-  <img alt="tdm new makes a space with three repos and a go.work, then tdm ui shows the space" src="docs/demo/tandem.gif" width="100%">
-</p>
+**Docs: [docs.omega24.dev/tandem](https://docs.omega24.dev/tandem/)**
 
-<p align="center"><sub>An older recording: today a single JavaScript repo gets no <code>package.json</code>.</sub></p>
+## What it does
 
-Documentation: <https://docs.omega24.dev/tandem/>
+`tdm` makes a folder, called a space, with a git worktree of each repo you name, all on the same branch. Your main clones stay
+where they are.
+
+- **Your build tools use the local copies.** In the same step it writes a `go.work` for Go, a `[patch]` table for Cargo, a workspace
+  file for pnpm, [and more](https://docs.omega24.dev/tandem/generators/). [Plugins](https://docs.omega24.dev/tandem/plugins/) add others.
+- **One command for all repos.** See their state, run a command in each, add and remove repos, update the main clones.
+- **Careful with your work.** `tdm delete` asks before it removes a worktree with changes or commits that are not pushed. Files that
+  git ignores go with their worktree without a question.
+- **A terminal UI**, `tdm ui`, that shows what a change would do before you make it.
+- **For coding agents too:** two skills and [JSON output](https://docs.omega24.dev/tandem/json/).
 
 ## Install
 
@@ -56,8 +51,10 @@ cd "$(tdm path my-feature)"
 tdm delete -d my-feature               # remove the space and the merged branches
 ```
 
-`tdm delete` asks before it removes a worktree with changes or commits that are not pushed.
-Files that git ignores go with their worktree without a question.
+### Configure
+
+Settings are in `~/.config/tandem/config.toml`; `tdm config init` writes it. See
+[Configure](https://docs.omega24.dev/tandem/configure/).
 
 ## Status
 
@@ -65,24 +62,20 @@ tandem is new. It works and is tested, but commands and config can still change 
 1.0. It does not run builds or install dependencies. A .NET solution groups projects; it does
 not turn package references into project references.
 
-## Configure
+## Docs
 
-Settings are in `~/.config/tandem/config.toml`; `tdm config init` writes it. See
-[Configure](https://docs.omega24.dev/tandem/configure/).
-
-## Documentation
-
-- [Your first space](https://docs.omega24.dev/tandem/quick-start/)
-- [Work with spaces](https://docs.omega24.dev/tandem/spaces/)
-- [Workspace files](https://docs.omega24.dev/tandem/workspace-files/)
+- [Quick start](https://docs.omega24.dev/tandem/quick-start/): your first space
+- [Work with spaces](https://docs.omega24.dev/tandem/spaces/) and
+  [workspace files](https://docs.omega24.dev/tandem/workspace-files/)
 - [Terminal UI](https://docs.omega24.dev/tandem/tui/)
+- [Configure](https://docs.omega24.dev/tandem/configure/): every setting
 - [Generators](https://docs.omega24.dev/tandem/generators/) and
   [plugins](https://docs.omega24.dev/tandem/plugins/)
 - [Coding agents](https://docs.omega24.dev/tandem/agents/) and
   [JSON output](https://docs.omega24.dev/tandem/json/)
 - [Move from wtg](https://docs.omega24.dev/tandem/wtg/)
 
-## Build from source
+## Build and contribute
 
 ```sh
 git clone https://github.com/0mega24/tandem && cd tandem
@@ -94,7 +87,7 @@ Without Nix, `make build DEV=` uses the Go on your PATH. To contribute, read
 [AGENTS.md](AGENTS.md), [docs/DESIGN.md](docs/DESIGN.md) and [docs/spec/](docs/spec/).
 User-visible changes go in [CHANGELOG.md](CHANGELOG.md).
 
-## Acknowledgements
+## Credits
 
 Tandem is inspired by [wtg](https://github.com/geoffamey/wtg) by Geoff Amey, which showed the idea
 of one branch across many repos as git worktrees, with a generated go.work.
@@ -102,4 +95,4 @@ Tandem is a new implementation. It is not based on wtg code.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
